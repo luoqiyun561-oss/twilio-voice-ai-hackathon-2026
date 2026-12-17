@@ -1,0 +1,63 @@
+# GitHub 协作与分工约定
+
+## 1. 所有权
+
+| 路径 | 负责人 | 规则 |
+| --- | --- | --- |
+| `brain/` | 队友 A | A 可直接在功能分支修改；B 只读/提 issue |
+| `voice-runtime/` | 队友 B | B 可直接在功能分支修改；A 只读/提 issue |
+| `contracts/v1/` | 双方共同 | 任何修改需两人确认并同时更新示例 |
+| `integration/` | 双方共同 | 联调阶段共同维护 |
+| 根 README、docs、LICENSE | 双方共同 | 不随意覆盖对方内容 |
+
+> 以后因为角色/分工变化需要调整所有权时，在 PR 中明确记录。
+
+## 2. 分支与 PR
+
+- `main` 始终可运行、可演示。
+- 各自从 `main` 开分支：
+  - Brain：`brain/<short-topic>`
+  - Voice：`voice/<short-topic>`
+  - 契约/集成：`integration/<short-topic>`
+- 每个 PR 只做一个小目标，写清：改了什么、怎么独立测试、是否需要更新契约。
+- 不把对方目录的大规模格式化混进自己的功能 PR。
+- 不在代码中写入 `.env`、Token、API Key、电话号码或私有凭据。
+
+## 3. 独立可运行标准
+
+### Brain 独立验收
+
+- 不启动 Twilio 也能通过本地 HTTP 请求/CLI 测试角色。
+- 至少提供：`session_start` 开场、普通 `user_message`、`session_end` 示例。
+- 有自己的测试数据与角色评测，结果存入 `brain/artifacts/`。
+
+### Voice Runtime 独立验收
+
+- 没有真实 Brain 时，用本地 stub 返回固定回复即可打通 Twilio 电话。
+- 能独立测试：真实呼入、首句延迟、TTS 发声、打断、结束通话。
+- 有自己的配置模板、部署说明、日志证据存入 `voice-runtime/artifacts/`。
+
+## 4. 契约优先
+
+1. 先冻结 `contracts/v1/`，再各自写实现。
+2. 修改接口时：先改 Schema 与示例 → 双方确认 → 再改实现。
+3. 兼容扩展保持 `/v1`；破坏性变化新建 `/v2`。
+4. 集成测试只调用契约，不直接 import 对方内部代码。
+
+## 5. 联调节点
+
+- [ ] 里程碑 0：双方确认角色方向和接口契约
+- [ ] 里程碑 1：Brain 文本服务可运行；Voice Runtime 用 stub 打通真实来电
+- [ ] 里程碑 2：真实电话 → Voice Runtime → Brain → TTS 全链路
+- [ ] 里程碑 3：公开部署、测试号码、错误/断线兜底
+- [ ] 里程碑 4：Demo 脚本、3 分钟视频、提交材料
+
+## 6. 提交前保密检查
+
+```powershell
+git status
+git grep -n -I -E "AC[0-9a-f]{32}|SK[0-9a-f]{32}|BEGIN (RSA |OPENSSH )?PRIVATE KEY|TWILIO_AUTH_TOKEN=.+|GEMINI_API_KEY=.+|OPENAI_API_KEY=.+"
+```
+
+命中的内容一律移除并轮换凭据；只提交 `.env.example`。
+
