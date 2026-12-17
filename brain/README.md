@@ -1,6 +1,6 @@
 # Character Brain — 角色与交互大脑
 
-> 负责人：**队友 A（待认领）**  
+> 负责人：**队友 A — [@luoqiyun561-oss](https://github.com/luoqiyun561-oss)**
 > 状态：空骨架，待填充角色、Prompt、记忆与实现。
 
 ## 使命
@@ -46,4 +46,3 @@
 - 实现 `POST /v1/reply` 并通过 Schema 校验与本地契约测试。
 - 提供可独立运行的说明和一件真实样例产物（如样例对话/测试报告）。
 - 不包含任何真实 API Key、Token 或私有凭据。
-

@@ -16,8 +16,8 @@
 
 | 子项目 | 负责人 | 独立产物 | 不负责 |
 | --- | --- | --- | --- |
-| [brain/](brain/) — 角色与交互大脑 | 队友 A（待认领） | 人设、Prompt、记忆、剧情/工具逻辑、回复协议、文本评测 | Twilio 接入、音频、部署电话 |
-| [voice-runtime/](voice-runtime/) — 电话语音运行时 | 队友 B（待认领） | Twilio 号码、Conversation Relay WebSocket、TTS 音色/表演、打断、延迟、部署、通话日志 | 角色设定、剧情和 Prompt |
+| [brain/](brain/) — 角色与交互大脑 | 队友 A：[@luoqiyun561-oss](https://github.com/luoqiyun561-oss) | 人设、Prompt、记忆、剧情/工具逻辑、回复协议、文本评测 | Twilio 接入、音频、部署电话 |
+| [voice-runtime/](voice-runtime/) — 电话语音运行时 | 队友 B：[@xianlaiwushi27](https://github.com/xianlaiwushi27) | Twilio 号码、Conversation Relay WebSocket、TTS 音色/表演、打断、延迟、部署、通话日志 | 角色设定、剧情和 Prompt |
 | [contracts/](contracts/) | 两人共同变更 | HTTP JSON 契约、Schema、示例 | 具体业务实现 |
 | [integration/](integration/) | 联调时共同维护 | 集成测试、联调脚本、Demo 流程 | 各自内部实现 |
 
@@ -35,6 +35,8 @@ Twilio 号码 → Conversation Relay（STT / TTS / 打断 / 轮次）
 ```
 
 完整架构与边界见 [docs/architecture.md](docs/architecture.md)，协作规则见 [docs/team-workflow.md](docs/team-workflow.md)。
+
+目录所有权记录在 [.github/CODEOWNERS](.github/CODEOWNERS)；详细工作流和分支命名见 [docs/team-workflow.md](docs/team-workflow.md)。
 
 ## 快速开始（由各负责人补全）
 

@@ -1,0 +1,14 @@
+# Repository-wide files default to both maintainers.
+* @luoqiyun561-oss @xianlaiwushi27
+
+# A — Character Brain
+/brain/ @luoqiyun561-oss
+
+# B — Voice Runtime
+/voice-runtime/ @xianlaiwushi27
+
+# Shared interfaces and integration require both owners' attention.
+/contracts/ @luoqiyun561-oss @xianlaiwushi27
+/integration/ @luoqiyun561-oss @xianlaiwushi27
+/docs/ @luoqiyun561-oss @xianlaiwushi27
+/.github/ @luoqiyun561-oss @xianlaiwushi27

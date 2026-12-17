@@ -1,6 +1,6 @@
 # Voice Runtime — Twilio 电话语音运行时
 
-> 负责人：**队友 B（待认领）**  
+> 负责人：**队友 B — [@xianlaiwushi27](https://github.com/xianlaiwushi27)**
 > 状态：空骨架，待填充技术栈、Twilio 接入、音色与部署。
 
 ## 使命
