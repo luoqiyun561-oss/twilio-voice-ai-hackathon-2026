@@ -2,6 +2,7 @@
 
 > **状态：协作骨架，待填充。** 本仓库只先约定目录、职责边界和接口契约，不预设角色、剧情或实现方案。
 
+- GitHub 仓库：<https://github.com/luoqiyun561-oss/twilio-voice-ai-hackathon-2026>
 - 参赛赛事：[Twilio Voice AI Hackathon](https://twilio.devpost.com/)（2026-12-01 — 2027-01-25 PT）
 - 参赛赛道：**Track 2 — The Voice-First NPC**
 - 团队：2 人，使用 GitHub 协作
@@ -88,4 +89,3 @@ cd voice-runtime
 ## 许可
 
 本项目采用 [MIT License](LICENSE)。参赛提交要求公开仓库顶部显示开源许可证。
-
