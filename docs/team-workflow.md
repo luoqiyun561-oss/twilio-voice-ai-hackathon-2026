@@ -24,6 +24,16 @@
 - 不把对方目录的大规模格式化混进自己的功能 PR。
 - 不在代码中写入 `.env`、Token、API Key、电话号码或私有凭据。
 
+### GitHub 上已设置的 `main` 规则
+
+- 合并前必须开 PR，至少 **1 个 approving review**；
+- 需要 **Code Owner** 的审核（由 `.github/CODEOWNERS` 决定）；
+- 最新一次 push 后仍需另一人批准、新提交会作废旧批准；
+- 合并前所有 PR 对话须解决；
+- 禁止 force push 和删除 `main`；
+- 仓库所有者保留管理员紧急绕过权限，但日常开发同样走 PR；
+- 等首次实现提交后，再将测试命令接入 CI 并设为 required status check。
+
 典型流程：
 
 ```powershell
