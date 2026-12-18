@@ -66,7 +66,7 @@
 
 ### 4.3 `calls/interrupt`
 
-输入：`action="call_interrupt"`、公共字段、`turn_id`（被打断的那轮）、`spoken_text`（Twilio `interrupt` 事件的 `utteranceUntilInterrupt`，实际已播出的内容；可能为空）、可选 `spoken_duration_ms`（`durationUntilInterruptMs`）。
+输入：`action="call_interrupt"`、公共字段、`turn_id`（被打断的那轮；开场白为 `0`，用户轮次为 `>=1`）、`spoken_text`（Twilio `interrupt` 事件的 `utteranceUntilInterrupt`，实际已播出的内容；可能为空）、可选 `spoken_duration_ms`（`durationUntilInterruptMs`）。
 
 **顺序是强制的：**
 
