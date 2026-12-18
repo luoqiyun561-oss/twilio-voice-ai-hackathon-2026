@@ -1,7 +1,7 @@
 {
   "error": {
     "code": "BAD_REQUEST",
-    "message": "user_text must be non-empty for user_message",
+    "message": "user_text must be non-empty",
     "retryable": false
   }
 }

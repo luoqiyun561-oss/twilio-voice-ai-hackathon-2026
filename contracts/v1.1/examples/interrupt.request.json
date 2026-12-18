@@ -1,0 +1,10 @@
+{
+  "action": "call_interrupt",
+  "contract_version": "1.1",
+  "request_id": "req-interrupt-0001",
+  "call_id": "CA00000000000000000000000000000001",
+  "caller_key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "turn_id": 1,
+  "spoken_text": "你终于打来了。",
+  "spoken_duration_ms": 1200
+}

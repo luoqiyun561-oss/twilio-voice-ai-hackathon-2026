@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests.schema.json",
+  "title": "Brain API requests v1.1",
+  "oneOf": [
+    {"$ref": "#/$defs/callStart"},
+    {"$ref": "#/$defs/callReply"},
+    {"$ref": "#/$defs/interrupt"},
+    {"$ref": "#/$defs/callEnd"},
+    {"$ref": "#/$defs/reset"}
+  ],
+  "$defs": {
+    "callStart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "contract_version", "request_id", "call_id", "caller_key"],
+      "properties": {
+        "action": {"const": "call_start"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "caller_key": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "locale": {"type": "string", "minLength": 2}
+      }
+    },
+    "callReply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "contract_version",
+        "request_id",
+        "call_id",
+        "caller_key",
+        "turn_id",
+        "user_text"
+      ],
+      "properties": {
+        "action": {"const": "call_reply"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "caller_key": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "turn_id": {"type": "integer", "minimum": 1},
+        "user_text": {"type": "string", "minLength": 1}
+      }
+    },
+    "interrupt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "contract_version",
+        "request_id",
+        "call_id",
+        "caller_key",
+        "turn_id",
+        "spoken_text"
+      ],
+      "properties": {
+        "action": {"const": "call_interrupt"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "caller_key": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "turn_id": {"type": "integer", "minimum": 1},
+        "spoken_text": {"type": "string"},
+        "spoken_duration_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "callEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "contract_version",
+        "request_id",
+        "call_id",
+        "caller_key",
+        "reason"
+      ],
+      "properties": {
+        "action": {"const": "call_end"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "caller_key": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reason": {
+          "enum": [
+            "caller_hangup",
+            "assistant_end",
+            "runtime_end",
+            "timeout",
+            "error",
+            "unknown"
+          ]
+        },
+        "duration_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "reset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "contract_version", "request_id", "call_id", "caller_key"],
+      "properties": {
+        "action": {"const": "caller_reset"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "caller_key": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}
