@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "npc-brain"
+version = "0.1.0"
+description = "Placeholder Character Brain service for the Voice-First NPC"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "pydantic>=2.7",
+  "uvicorn[standard]>=0.30",
+  "google-genai>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27",
+  "jsonschema>=4.22",
+  "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

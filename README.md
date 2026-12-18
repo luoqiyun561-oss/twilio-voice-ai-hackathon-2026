@@ -1,6 +1,6 @@
 # Twilio Voice AI Hackathon 2026 — Voice-First NPC
 
-> **状态：协作骨架，待填充。** 契约已升级为 **v1.1-draft**：流式 NDJSON 回复、打断回写、跨通话角色记忆；角色与实现内容由负责人填写。
+> **状态：Brain 占位 MVP 已实现；Voice Runtime 待实现。** 契约仍是 **v1.1-draft**；Brain 已支持 NDJSON 流式回复、打断回写、跨通话记忆与 reset，真实角色/剧情待填。
 
 - GitHub 仓库：<https://github.com/luoqiyun561-oss/twilio-voice-ai-hackathon-2026>
 - 参赛赛事：[Twilio Voice AI Hackathon](https://twilio.devpost.com/)（2026-12-01 — 2027-01-25 PT）
@@ -39,17 +39,25 @@ Twilio 号码 → Conversation Relay（STT / TTS / 打断 / 轮次）
 
 目录所有权记录在 [.github/CODEOWNERS](.github/CODEOWNERS)；详细工作流和分支命名见 [docs/team-workflow.md](docs/team-workflow.md)。
 
-## 快速开始（由各负责人补全）
+## 快速开始
 
 ```powershell
-# Brain
+# Brain（默认 placeholder 后端，不需要 API Key）
 cd brain
-# TODO: 填入安装、运行、测试命令
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m npc_brain
+
+# Brain 测试
+.\.venv\Scripts\python.exe -m pytest
 
 # Voice runtime
 cd voice-runtime
 # TODO: 填入安装、环境变量、Twilio 测试号码、运行与测试命令
 ```
+
+完整 Brain 运行说明（含 Gemini 配置）见 [brain/README.md](brain/README.md)。
 
 ## 各自先填写的内容
 
@@ -58,9 +66,9 @@ cd voice-runtime
 - [ ] 确定角色身份、世界背景、核心欲望、秘密、说话风格与禁忌
 - [ ] 写系统提示词、记忆策略、对话状态与失败兜底
 - [ ] 定义可选的剧情事件/工具及其超时和错误语义
-- [ ] 实现 `contracts/v1.1` 的流式 Brain 服务（start / reply / interrupt / end / reset）
-- [ ] 以 `caller_key` 保存跨通话记忆，支持挂断重拨续剧情和 reset 重开
-- [ ] 被打断时按 `spoken_text` 回写并截断未说完的助手记忆
+- [x] 实现 `contracts/v1.1` 的流式 Brain 服务（start / reply / interrupt / end / reset）
+- [x] 以 `caller_key` 保存跨通话记忆，支持挂断重拨续剧情和 reset 重开
+- [x] 被打断时按 `spoken_text` 回写并截断未说完的助手记忆
 - [ ] 准备角色文本评测集（口吻一致性、记忆、越狱/出戏测试）
 - [ ] 将可交付版本、测试报告和样例输出放入 `brain/artifacts/`
 

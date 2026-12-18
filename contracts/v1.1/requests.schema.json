@@ -72,7 +72,7 @@
           "type": ["string", "null"],
           "pattern": "^[a-f0-9]{64}$"
         },
-        "turn_id": {"type": "integer", "minimum": 1},
+        "turn_id": {"type": "integer", "minimum": 0},
         "spoken_text": {"type": "string"},
         "spoken_duration_ms": {"type": "integer", "minimum": 0}
       }
