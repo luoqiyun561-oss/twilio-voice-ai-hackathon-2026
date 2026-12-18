@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ack.schema.json",
+  "title": "Brain API acknowledgement v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "ok", "request_id", "call_id"],
+  "properties": {
+    "contract_version": {"const": "1.1"},
+    "ok": {"const": true},
+    "request_id": {"type": "string", "minLength": 1},
+    "call_id": {"type": "string", "minLength": 1}
+  }
+}

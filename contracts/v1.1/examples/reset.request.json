@@ -1,0 +1,7 @@
+{
+  "action": "caller_reset",
+  "contract_version": "1.1",
+  "request_id": "req-reset-0003",
+  "call_id": "CA00000000000000000000000000000001",
+  "caller_key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}

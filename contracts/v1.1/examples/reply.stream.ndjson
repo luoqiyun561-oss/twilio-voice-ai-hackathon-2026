@@ -1,0 +1,4 @@
+{"type":"reply_start","contract_version":"1.1","request_id":"req-reply-0001","call_id":"CA00000000000000000000000000000001","turn_id":1,"delivery":{"emotion":"wary","pace":"slow","nonverbals":["pause"]}}
+{"type":"text_delta","text":"你终于打来了。","is_last":false}
+{"type":"text_delta","text":"别出声，听我说。","is_last":true,"delivery":{"emotion":"urgent","pace":"fast","nonverbals":["whisper"]}}
+{"type":"reply_end","contract_version":"1.1","request_id":"req-reply-0001","call_id":"CA00000000000000000000000000000001","turn_id":1,"end_call":false}

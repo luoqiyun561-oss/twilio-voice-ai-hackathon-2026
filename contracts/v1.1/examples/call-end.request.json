@@ -1,0 +1,9 @@
+{
+  "action": "call_end",
+  "contract_version": "1.1",
+  "request_id": "req-end-0002",
+  "call_id": "CA00000000000000000000000000000001",
+  "caller_key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "reason": "caller_hangup",
+  "duration_ms": 84210
+}

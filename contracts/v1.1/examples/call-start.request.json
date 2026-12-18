@@ -1,0 +1,8 @@
+{
+  "action": "call_start",
+  "contract_version": "1.1",
+  "request_id": "req-start-0000",
+  "call_id": "CA00000000000000000000000000000001",
+  "caller_key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "locale": "zh-CN"
+}

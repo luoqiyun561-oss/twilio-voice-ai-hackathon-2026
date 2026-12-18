@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stream-events.schema.json",
+  "title": "Brain NDJSON reply stream events v1.1",
+  "oneOf": [
+    {"$ref": "#/$defs/replyStart"},
+    {"$ref": "#/$defs/textDelta"},
+    {"$ref": "#/$defs/replyEnd"},
+    {"$ref": "#/$defs/streamError"}
+  ],
+  "$defs": {
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emotion", "pace", "nonverbals"],
+      "properties": {
+        "emotion": {
+          "enum": [
+            "neutral",
+            "calm",
+            "warm",
+            "playful",
+            "curious",
+            "hopeful",
+            "wary",
+            "tense",
+            "afraid",
+            "sad",
+            "angry",
+            "urgent"
+          ]
+        },
+        "pace": {"enum": ["slow", "normal", "fast"]},
+        "nonverbals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["sigh", "laugh", "gasp", "whisper", "pause"]
+          }
+        }
+      }
+    },
+    "errorInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": {
+          "enum": [
+            "BAD_REQUEST",
+            "UNAUTHORIZED",
+            "NOT_FOUND",
+            "TIMEOUT",
+            "UNPROCESSABLE",
+            "INTERNAL",
+            "UPSTREAM_UNAVAILABLE"
+          ]
+        },
+        "message": {"type": "string", "minLength": 1},
+        "retryable": {"type": "boolean"}
+      }
+    },
+    "replyStart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "contract_version",
+        "request_id",
+        "call_id",
+        "turn_id",
+        "delivery"
+      ],
+      "properties": {
+        "type": {"const": "reply_start"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "turn_id": {"type": "integer", "minimum": 0},
+        "delivery": {"$ref": "#/$defs/delivery"}
+      }
+    },
+    "textDelta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text", "is_last"],
+      "properties": {
+        "type": {"const": "text_delta"},
+        "text": {"type": "string", "minLength": 1},
+        "is_last": {"type": "boolean"},
+        "delivery": {"$ref": "#/$defs/delivery"}
+      }
+    },
+    "replyEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "contract_version",
+        "request_id",
+        "call_id",
+        "turn_id",
+        "end_call"
+      ],
+      "properties": {
+        "type": {"const": "reply_end"},
+        "contract_version": {"const": "1.1"},
+        "request_id": {"type": "string", "minLength": 1},
+        "call_id": {"type": "string", "minLength": 1},
+        "turn_id": {"type": "integer", "minimum": 0},
+        "end_call": {"type": "boolean"}
+      }
+    },
+    "streamError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "request_id", "error"],
+      "properties": {
+        "type": {"const": "error"},
+        "request_id": {"type": "string", "minLength": 1},
+        "error": {"$ref": "#/$defs/errorInfo"}
+      }
+    }
+  }
+}
